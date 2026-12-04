@@ -29,8 +29,8 @@
       i.src = src;
     }));
   }
-  ["welcome","rules","pick","preview","share","printing","thanks"].forEach((n) => load(`${n}.jpg`).catch(() => {}));
-  ["count1","count2","count3","frame-tennis","frame-bench"].forEach((n) => load(`${n}.png`).catch(() => {}));
+  ["welcome","rules","pick","countbg","preview2","share","printing","thanks"].forEach((n) => load(`${n}.jpg`).catch(() => {}));
+  ["digit1","digit2","digit3","frame-tennis","frame-bench"].forEach((n) => load(`${n}.png`).catch(() => {}));
 
   function show(name) {
     screen = name;
@@ -87,8 +87,19 @@
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // puts the chosen frame on the countdown screen, with the live camera in its window
+  function showFrame() {
+    const { src, slot } = FRAMES[frameKey];
+    $("#liveFrame").src = src;
+    Object.assign($("#liveSlot").style, {
+      left: slot.x / 12 + "%", top: slot.y / 18 + "%",
+      width: slot.w / 12 + "%", height: slot.h / 18 + "%",
+    });
+  }
+
   async function takePhoto() {
-    countArt.src = "count3.png";
+    countArt.src = "digit3.png";
+    showFrame();
     show("camera");
     const mine = run;
     const stale = () => mine !== run;
@@ -99,7 +110,7 @@
       await wait(700);
       for (const n of [3, 2, 1]) {
         if (stale()) return;
-        countArt.src = `count${n}.png`;
+        countArt.src = `digit${n}.png`;
         await wait(1000);
       }
       if (stale()) return;

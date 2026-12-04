@@ -15,7 +15,9 @@ html, body { height: 100%; overflow: hidden; background: var(--teal); font-famil
 .hit:active { background: rgba(255,255,255,.28); }
 .debug .hit, .debug .corner { outline: 2px dashed red; }
 
-.live { overflow: hidden; background: var(--cream); }
+.live { position: absolute; overflow: hidden; background: var(--teal); }
+#liveFrame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.digit { z-index: 2; pointer-events: none; filter: drop-shadow(0 0 calc(10 * var(--u)) var(--cream)) drop-shadow(0 0 calc(22 * var(--u)) var(--cream)) drop-shadow(0 0 calc(30 * var(--u)) var(--cream)); }
 #video { width: 100%; height: 100%; object-fit: cover; display: block; }
 #video.mirror { transform: scaleX(-1); }
 .overlay { z-index: 1; }

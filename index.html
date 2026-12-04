@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Oui Cinéma</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="viewport">
@@ -27,10 +27,12 @@
     </section>
 
     <section class="screen" data-screen="camera">
-      <div class="box live" style="--x:355;--y:492;--w:825;--h:1056">
-        <video id="video" playsinline autoplay muted></video>
+      <img class="art" src="countbg.jpg" alt="Say cheese">
+      <div class="box framed" style="--x:313;--y:447;--w:910;--h:1365">
+        <div class="live" id="liveSlot"><video id="video" playsinline autoplay muted></video></div>
+        <img id="liveFrame" alt="">
       </div>
-      <img class="art overlay" id="countArt" src="count3.png" alt="Say cheese">
+      <img class="box digit" id="countArt" src="digit3.png" alt="" style="--x:608;--y:730;--w:320;--h:400">
       <div id="flash"></div>
       <div class="box message" id="cameraMessage" style="--x:200;--y:1620;--w:1136;--h:250" hidden>
         <p id="cameraText"></p>
@@ -42,8 +44,8 @@
     </section>
 
     <section class="screen" data-screen="preview">
-      <img class="art" src="preview.jpg" alt="Your memory">
-      <img class="box photo" id="previewPhoto" alt="Your framed photo" style="--x:448;--y:486;--w:640;--h:960">
+      <img class="art" src="preview2.jpg" alt="Your memory">
+      <img class="box photo" id="previewPhoto" alt="Your framed photo" style="--x:408;--y:440;--w:720;--h:1080">
       <button class="hit" data-action="retake" aria-label="Retake" style="--x:350;--y:1650;--w:405;--h:150"></button>
       <button class="hit" data-action="keep" aria-label="Keep" style="--x:770;--y:1650;--w:405;--h:150"></button>
     </section>
@@ -79,6 +81,6 @@
 <div id="printSheet"><img id="printImg" alt=""></div>
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
