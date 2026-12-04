@@ -1,0 +1,49 @@
+@font-face { font-family: Alkatra; src: url(alkatra-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: Alkatra; src: url(alkatra-latin-700-normal.woff2) format("woff2"); font-weight: 700; }
+
+:root { --teal: #167d82; --cream: #f6e5d3; --orange: #f25900; --berry: #b8477c; --yellow: #d9cf00; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html, body { height: 100%; overflow: hidden; background: var(--teal); font-family: Alkatra, serif; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+/* The stage keeps the designs' exact 1536 x 2048 shape. --u is one design pixel. */
+#stage { --u: min(calc(100vw / 1536), calc(100dvh / 2048)); position: relative; width: calc(1536 * var(--u)); height: calc(2048 * var(--u)); overflow: hidden; background: var(--cream); }
+.screen { position: absolute; inset: 0; visibility: hidden; }
+.screen.active { visibility: visible; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.box, .hit { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.hit { background: transparent; border: 0; border-radius: calc(70 * var(--u)); cursor: pointer; }
+.hit:active { background: rgba(255,255,255,.28); }
+.debug .hit, .debug .corner { outline: 2px dashed red; }
+
+.live { overflow: hidden; background: var(--cream); }
+#video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#video.mirror { transform: scaleX(-1); }
+.overlay { z-index: 1; }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3; }
+#flash.go { animation: flash .6s ease-out; }
+@keyframes flash { 0% { opacity: 1 } 100% { opacity: 0 } }
+.message { z-index: 4; background: var(--cream); text-align: center; color: var(--teal); font-size: calc(48 * var(--u)); display: flex; flex-direction: column; justify-content: center; gap: calc(24 * var(--u)); }
+.message[hidden], #operator[hidden] { display: none; }
+.row { display: flex; gap: calc(30 * var(--u)); justify-content: center; }
+
+.pill { font: 700 calc(48 * var(--u)) Alkatra, serif; color: var(--teal); background: var(--yellow); border: calc(8 * var(--u)) solid var(--berry); border-radius: 999px; padding: calc(10 * var(--u)) calc(44 * var(--u)); cursor: pointer; }
+.pill:active { filter: brightness(1.1); }
+.photo { object-fit: contain; box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0,0,0,.25); }
+.qr { background: transparent; border: 0; border-radius: calc(18 * var(--u)); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--cream); font: 500 calc(46 * var(--u))/1.35 Alkatra, serif; padding: calc(24 * var(--u)); overflow: hidden; }
+.qr.ready { background: #fff; }
+.qr svg { width: 100%; height: 100%; display: block; }
+
+#operator { position: absolute; inset: 0; z-index: 10; background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(50 * var(--u)); color: var(--teal); text-align: center; padding: calc(120 * var(--u)); }
+#operator h2 { font-size: calc(90 * var(--u)); color: var(--orange); }
+#operator p { font-size: calc(40 * var(--u)); line-height: 1.5; }
+.corner { z-index: 9; }
+
+#printSheet { display: none; }
+/* Canon SELPHY CP1500 postcard paper is 100 x 148 mm */
+@page { size: 100mm 148mm; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: hidden; background: #fff; }
+  #viewport { display: none !important; }
+  #printSheet { display: block; width: 100vw; height: 147.6vw; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
+  #printImg { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

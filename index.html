@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Oui Cinéma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="viewport">
+  <div id="stage">
+    <section class="screen active" data-screen="welcome">
+      <img class="art" src="welcome.jpg" alt="Oui Cinéma. Now showing: Lessons Learned from Greg O'Connor">
+      <button class="hit" data-action="start" aria-label="Start" style="--x:520;--y:1290;--w:497;--h:170"></button>
+    </section>
+
+    <section class="screen" data-screen="rules">
+      <img class="art" src="rules.jpg" alt="Lights, camera, memories: pick a frame, strike a pose, collect your picture">
+      <button class="hit" data-action="rulesNext" aria-label="Next" style="--x:525;--y:1592;--w:486;--h:175"></button>
+    </section>
+
+    <section class="screen" data-screen="pick">
+      <img class="art" src="pick.jpg" alt="Pick a frame">
+      <button class="hit" data-frame="tennis" aria-label="Tennis frame" style="--x:180;--y:515;--w:545;--h:1140"></button>
+      <button class="hit" data-frame="bench" aria-label="Bench frame" style="--x:790;--y:515;--w:560;--h:1140"></button>
+    </section>
+
+    <section class="screen" data-screen="camera">
+      <div class="box live" style="--x:355;--y:492;--w:825;--h:1056">
+        <video id="video" playsinline autoplay muted></video>
+      </div>
+      <img class="art overlay" id="countArt" src="count3.png" alt="Say cheese">
+      <div id="flash"></div>
+      <div class="box message" id="cameraMessage" style="--x:200;--y:1620;--w:1136;--h:250" hidden>
+        <p id="cameraText"></p>
+        <div class="row">
+          <button class="pill" data-action="retryCamera">Try again</button>
+          <button class="pill" data-action="home">Start over</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="preview">
+      <img class="art" src="preview.jpg" alt="Your memory">
+      <img class="box photo" id="previewPhoto" alt="Your framed photo" style="--x:448;--y:486;--w:640;--h:960">
+      <button class="hit" data-action="retake" aria-label="Retake" style="--x:350;--y:1650;--w:405;--h:150"></button>
+      <button class="hit" data-action="keep" aria-label="Keep" style="--x:770;--y:1650;--w:405;--h:150"></button>
+    </section>
+
+    <section class="screen" data-screen="share">
+      <img class="art" src="share.jpg" alt="Which format: print or QR code">
+      <button class="hit" data-action="print" aria-label="Print" style="--x:520;--y:578;--w:496;--h:170"></button>
+      <button class="box qr" id="qr" data-action="qr" aria-label="QR code" style="--x:530;--y:1142;--w:468;--h:468"></button>
+      <button class="box pill" data-action="done" style="--x:628;--y:1752;--w:280;--h:100">Done</button>
+    </section>
+
+    <section class="screen" data-screen="printing">
+      <img class="art" src="printing.jpg" alt="Printing. Please pick up prints to the side">
+      <button class="hit" data-action="done" aria-label="Continue" style="--x:0;--y:1400;--w:1536;--h:648"></button>
+    </section>
+
+    <section class="screen" data-screen="thanks">
+      <img class="art" src="thanks.jpg" alt="Thank you">
+    </section>
+
+    <div class="box corner" id="corner" style="--x:0;--y:0;--w:180;--h:180"></div>
+
+    <div id="operator" hidden>
+      <h2>Booth settings</h2>
+      <button class="pill" data-action="flip" id="flipBtn"></button>
+      <button class="pill" data-action="method" id="methodBtn"></button>
+      <button class="pill" data-action="testPrint">Test print</button>
+      <button class="pill" data-action="closeOperator">Close</button>
+      <p id="operatorNote"></p>
+    </div>
+  </div>
+</main>
+<div id="printSheet"><img id="printImg" alt=""></div>
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
