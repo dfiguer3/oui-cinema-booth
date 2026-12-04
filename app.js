@@ -29,7 +29,7 @@
       i.src = src;
     }));
   }
-  ["welcome","rules","pick","countbg","preview2","share","printing","thanks"].forEach((n) => load(`${n}.jpg`).catch(() => {}));
+  ["welcome","rules","pick","countbg","preview2","share2","printing","thanks"].forEach((n) => load(`${n}.jpg`).catch(() => {}));
   ["digit1","digit2","digit3","frame-tennis","frame-bench"].forEach((n) => load(`${n}.png`).catch(() => {}));
 
   function show(name) {

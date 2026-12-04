@@ -46,6 +46,7 @@ html, body { height: 100%; overflow: hidden; background: var(--teal); font-famil
 @media print {
   html, body { height: auto; overflow: hidden; background: #fff; }
   #viewport { display: none !important; }
-  #printSheet { display: block; width: 100vw; height: 147.6vw; overflow: hidden; page-break-after: avoid; break-inside: avoid; }
-  #printImg { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Sized from the page width with room to spare: iPad Safari adds its own margins */
+  #printSheet { display: block; width: 100%; break-inside: avoid; }
+  #printImg { display: block; width: 90%; height: auto; margin: 0 auto; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
